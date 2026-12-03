@@ -10,12 +10,6 @@
 ![Spotify](https://img.shields.io/badge/Integrates-Spotify%20Web%20API-1DB954?style=for-the-badge&logo=spotify&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-In%20Development-F5A623?style=for-the-badge)
 
-<br>
-
-<a href="https://nzjealousy.github.io/ApolloLyre/">
-  <img src="https://img.shields.io/badge/🌐%20Visit%20the%20Website-GitHub%20Pages-1DB954?style=for-the-badge&logo=github&logoColor=white" alt="Try out Apollo Lyre" height="48">
-</a>
-
 </div>
 
 ---
@@ -38,7 +32,7 @@ Streaming gives us millions of songs, but the tools to understand and manage our
 | --- | --- |
 | 📉 **Limited listening stats** | Spotify shows recent plays, top songs and a yearly Wrapped, but no full listening history. |
 | ⏳ **Playlists take effort** | Songs are searched for and added one by one, then renamed and reordered by hand. |
-| 🗂️ **Saved songs are disorganised** | One long list with no ratings, mood tags, or notes. |
+| 🗂️ **Saved songs are disorganised** | One long list with no mood or activity tags. |
 | 🧩 **Tools are scattered** | Stats live in services like Last.fm or stats.fm, while songs live in streaming apps. |
 
 **NEAT brings it all together in one platform.**
@@ -48,27 +42,29 @@ Streaming gives us millions of songs, but the tools to understand and manage our
 ## ✨ Features
 
 ### 🎧 Music Management
-- Search songs and save them to your library
-- Build and manage playlists (add, rename, reorder, tidy) with less manual effort
-- **Rate** your songs
-- Add **mood or activity tags** (e.g. study, workout, chill)
-- Leave **personal comments** about why you saved a song
+- Search Spotify and save songs to your library (if Spotify is rate limiting the app, search covers the songs you already have)
+- Browse your library by recently added, artists or albums
+- Create, edit, reorder and delete playlists, synced with your Spotify playlists
+- Add your own **tags** (e.g. study, workout, chill) to library songs and playlists
 
 ### 📊 Listening Analytics
-- Full listening history and totals (hours listened, songs played)
-- Most and least played songs and artists
-- Top artists, top tracks and genre breakdowns on a personal dashboard
-- See how your taste changes over time, since your data is saved
+- Recent plays imported from Spotify when you use the app (at most once an hour)
+- Import your full **Spotify streaming history** (JSON or zip)
+- Totals, listening over time, time of day and top genres for 7 days, last month or this year
+- Most and least played songs and artists, and a searchable listening history
+- Dashboard with weekly activity, top tracks and your playlists
 
-### 🛠️ Admin Dashboard
-- Overall stats such as total users, common genres and most listened artists
-- Shown as **aggregates only**, never individual listening records
-- Account management
+Statistics count plays from the current calendar year.
+
+### 👤 Account
+- Register, log in and edit your profile, including a profile photo
+- Connect or disconnect Spotify at any time
+- Delete your account
 
 ### 🔒 Privacy and Ethics
 - Spotify is connected **only with your consent**
-- Passwords are stored in **encrypted** form
-- You control your profile; deleting your account removes your stored data
+- Passwords are stored **hashed**
+- Deleting your account removes your stored user data
 - Follows [Spotify's developer terms](https://developer.spotify.com/terms) and only uses data the API allows
 
 ---
@@ -77,11 +73,9 @@ Streaming gives us millions of songs, but the tools to understand and manage our
 
 | Module | What it does |
 | --- | --- |
-| 👤 **User Management** | Register, login/logout, profile, admin control of accounts |
-| 🎶 **Music and Playlist Management** | Search, save, rate, tag, comment, create and edit playlists |
+| 👤 **User Management** | Register, login/logout, profile, account deletion |
+| 🎶 **Music and Playlist Management** | Search, save and tag songs; create and edit playlists |
 | 📈 **Listening Analytics** | History, totals, top and least played songs and artists, genres |
-
-Each module supports **insert, update, remove, search and view** operations.
 
 ---
 
@@ -154,8 +148,8 @@ ApolloLyre/
 | Phase | Status |
 | --- | --- |
 | Project proposal | ✅ Done |
-| Web app storyboard | 🔄 In progress |
-| Development | ⏳ Upcoming |
+| Web app storyboard | ✅ Done |
+| Development | 🔄 In progress |
 | Testing and finalising | ⏳ Upcoming |
 | Final report | ⏳ Upcoming |
 
