@@ -90,58 +90,47 @@ Each module supports **insert, update, remove, search and view** operations.
 | Layer | Technology |
 | --- | --- |
 | Frontend | HTML, CSS, JavaScript |
-| Backend | *(e.g. PHP / Node.js)* |
-| Database | *(e.g. MySQL)* |
+| Backend | PHP 8 |
+| Database | MySQL / MariaDB |
 | API | Spotify Web API |
 
 ---
 
 ## 🚀 Getting Started
 
-
 ### Prerequisites
-- A web server environment (e.g. XAMPP or Node.js)
-- A database server
+- [XAMPP](https://www.apachefriends.org/) (Apache, PHP 8, MariaDB) with the `curl`, `gd`, `mbstring`, `pdo_mysql` and `zip` PHP extensions enabled
 - A [Spotify Developer](https://developer.spotify.com/) account with an app created
 
 ### Installation
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/apollo-lyre.git
+1. Clone the repository: `git clone https://github.com/nzjealousy/ApolloLyre.git`
+2. Copy the contents of `Website/` into `htdocs/apollo_lyre/`.
+3. Start Apache and MySQL in XAMPP.
+4. Import `database.sql` (phpMyAdmin → Import, or `mysql -u root < database.sql`). It holds the table structure only.
 
-# 2. Go into the project folder
-cd apollo-lyre
-```
+The app connects to MySQL on `localhost` as `root` with no password (the XAMPP default). Change `includes/db.php` if yours differs.
 
 ### Configuration
 
 1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
-2. Copy your **Client ID** and **Client Secret**.
-3. Add your **Redirect URI** in the Spotify app settings.
-4. Put your keys in your config file (never commit real secrets):
-
-```env
-SPOTIFY_CLIENT_ID=your_client_id_here
-SPOTIFY_CLIENT_SECRET=your_client_secret_here
-SPOTIFY_REDIRECT_URI=http://localhost/callback
-```
-
-5. Import the database file and start your server.
+2. Add this Redirect URI exactly: `https://127.0.0.1/apollo_lyre/spotify_callback.php`
+3. Copy `includes/config.example.php` to `includes/config.php` and fill in your Client ID and Client Secret. The Last.fm key (for genres) is free. Never commit `config.php`.
+4. Open `https://127.0.0.1/apollo_lyre/` and accept the self-signed certificate warning once. Register an account, then connect Spotify from your profile.
 
 ---
 
 ## 📁 Project Structure
 
-> ✏️ *Update to match your real folders.*
-
 ```
-apollo-lyre/
-├── assets/          # images, icons, styles
-├── includes/        # shared PHP/JS files
-├── database/        # SQL file for the database
-├── pages/           # user and admin pages
-├── index.html
+ApolloLyre/
+├── Website/
+│   ├── *.php          # pages
+│   ├── includes/      # shared PHP and config
+│   ├── Assets/        # images and proposed designs
+│   ├── database.sql   # table structure
+│   ├── script.js
+│   └── style.css
 └── README.md
 ```
 

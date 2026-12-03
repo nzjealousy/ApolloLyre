@@ -5,3 +5,4 @@ logs/
 *.zip
 *.7z
 *.sql
+!database.sql
