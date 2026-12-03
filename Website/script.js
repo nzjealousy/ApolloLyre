@@ -117,3 +117,92 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector(`[data-nav="${page}"]`)?.setAttribute("aria-current", "page");
   setupDrawer();
 })();
+
+
+/* Confirm dialog: forms with data-confirm, and confirmAction() for buttons. */
+(function () {
+  const dlg = document.getElementById("confirmDialog");
+  if (!dlg) return;
+
+  window.confirmAction = (text, label = "Delete") =>
+    new Promise((resolve) => {
+      dlg.querySelector("#confirmMsg").textContent = text;
+      dlg.querySelector("#confirmOk").textContent = label;
+      dlg.returnValue = "";
+      dlg.addEventListener("close", () => resolve(dlg.returnValue === "ok"), { once: true });
+      dlg.showModal();
+    });
+
+  document.addEventListener("submit", async (e) => {
+    const text = e.target.dataset.confirm;
+    if (!text) return;
+    e.preventDefault();
+    if (await confirmAction(text)) e.target.submit();
+  });
+})();
+
+/* Submit buttons with data-confirm ask first, then submit with that button as the submitter. */
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-confirm]");
+  if (!btn || !btn.form) return;
+  e.preventDefault();
+  if (await confirmAction(btn.dataset.confirm)) btn.form.requestSubmit(btn);
+});
+
+/* Links with data-confirm-link ask first (log out). */
+document.addEventListener("click", async (e) => {
+  const link = e.target.closest("a[data-confirm-link]");
+  if (!link) return;
+  e.preventDefault();
+  if (await confirmAction(link.dataset.confirmLink, link.dataset.confirmLabel)) location.href = link.href;
+});
+
+/* App pages: ask the server to sync Spotify plays after the page has loaded (at most once an hour). */
+(function () {
+  if (!document.body.classList.contains("app")) return;
+  fetch("sync.php?check=1", { credentials: "same-origin" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      // new plays or playlists were just imported: refresh the pages that show them
+      const page = document.body.dataset.page;
+      if (d && ((d.imported > 0 && ["dashboard", "analytics"].includes(page)) || (d.playlists > 0 && ["dashboard", "playlists"].includes(page)))) location.reload();
+    })
+    .catch(() => {});
+})();
+
+/* Lists with data-scroll-keep stay where they were after a form inside them reloads the page. */
+document.querySelectorAll("[data-scroll-keep]").forEach((el) => {
+  const key = "scroll:" + location.pathname + location.search;
+  el.scrollTop = Number(sessionStorage.getItem(key)) || 0;
+  el.addEventListener("submit", () => sessionStorage.setItem(key, String(el.scrollTop)));
+});
+
+/* Fetch missing song covers and artist photos only for the thumbnails that come on screen. */
+(function () {
+  const queue = new Set();
+  let busy = false;
+  const thumbs = (key) => document.querySelectorAll('[data-art="' + key + '"]');
+  async function send() {
+    const keys = [...queue].slice(0, 20);
+    if (!keys.length) { busy = false; return; }
+    const d = await fetch("images.php?ids=" + keys.join(","), { credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (!d || !d.images) { busy = false; return; }
+    for (const [key, url] of Object.entries(d.images)) {
+      queue.delete(key);
+      if (url) thumbs(key).forEach((el) => { el.style.backgroundImage = "url('" + url + "')"; });
+    }
+    // nothing came back and Spotify did not ask us to wait: not connected or not ours, so stop asking
+    if (!d.wait && !Object.keys(d.images).length) keys.forEach((k) => queue.delete(k));
+    setTimeout(send, d.wait ? 60000 : 500);
+  }
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      seen.unobserve(entry.target);
+      queue.add(entry.target.dataset.art);
+    }
+    if (!busy && queue.size) { busy = true; setTimeout(send, 100); }
+  });
+  document.querySelectorAll("[data-art]").forEach((el) => seen.observe(el));
+})();

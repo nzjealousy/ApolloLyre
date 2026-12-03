@@ -1,0 +1,7 @@
+includes/config.php
+uploads/
+logs/
+
+*.zip
+*.7z
+*.sql

@@ -1,0 +1,4 @@
+# Never serve archives, database scripts or notes, directly or through the tunnel.
+<FilesMatch "\.(zip|7z|sql|md|bak|log)$">
+    Require all denied
+</FilesMatch>
