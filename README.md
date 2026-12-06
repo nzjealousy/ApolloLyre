@@ -39,6 +39,16 @@ Streaming gives us millions of songs, but the tools to understand and manage our
 
 ---
 
+## 📸 Screenshots
+
+| Dashboard | Music Library |
+| --- | --- |
+| ![Dashboard](Website/Assets/screenshots/dashboard.png) | ![Music Library](Website/Assets/screenshots/library.png) |
+| **Playlists** | **Listening Analytics** |
+| ![Playlists](Website/Assets/screenshots/playlists.png) | ![Listening Analytics](Website/Assets/screenshots/analytics.png) |
+
+---
+
 ## ✨ Features
 
 ### 🎧 Music Management
