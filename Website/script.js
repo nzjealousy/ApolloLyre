@@ -157,7 +157,7 @@ document.addEventListener("click", async (e) => {
   if (await confirmAction(link.dataset.confirmLink, link.dataset.confirmLabel)) location.href = link.href;
 });
 
-/* App pages: ask the server to sync Spotify plays after the page has loaded (at most once an hour). */
+/* App pages: ask the server to sync Spotify plays after the page has loaded (at most once every 10 minutes). */
 (function () {
   if (!document.body.classList.contains("app")) return;
   fetch("sync.php?check=1", { credentials: "same-origin" })

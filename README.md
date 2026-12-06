@@ -49,7 +49,7 @@ Apollo Lyre keeps all of this in one app.
 
 ### Listening analytics
 
-- Recent plays are imported from Spotify when you use the app, at most once an hour.
+- Recent plays are imported from Spotify when you use the app, at most once every 10 minutes.
 - Import your full Spotify streaming history (JSON or zip).
 - Totals, listening over time, time of day and top genres for 7 days, last month or this year.
 - Most and least played songs and artists, and a searchable listening history.

@@ -60,7 +60,7 @@ require __DIR__ . '/includes/app_top.php';
       <section aria-labelledby="top-tracks-title">
         <div class="section-title"><h2 id="top-tracks-title">Top tracks of <?= $year ?></h2><a href="library.php">See all</a></div>
 <?php if (!$tracks): ?>
-        <div class="panel"><p class="muted">No plays in <?= $year ?> yet. Once Spotify is connected, your listening is imported every hour.</p></div>
+        <div class="panel"><p class="muted">No plays in <?= $year ?> yet. Once Spotify is connected, your listening is imported every 10 minutes while the app is open.</p></div>
 <?php else: ?>
         <div class="grid-cards">
 <?php foreach ($tracks as $t): ?>

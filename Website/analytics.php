@@ -108,7 +108,7 @@ require __DIR__ . '/includes/app_top.php';
       </div>
 
 <?php if ($empty): ?>
-      <div class="panel"><p class="muted">No plays in this period yet. Once Spotify is connected, your listening is imported every hour.</p></div>
+      <div class="panel"><p class="muted">No plays in this period yet. Once Spotify is connected, your listening is imported every 10 minutes while the app is open.</p></div>
 <?php endif; ?>
 
       <div class="split stretch">
@@ -122,7 +122,7 @@ require __DIR__ . '/includes/app_top.php';
         <section class="panel" aria-labelledby="genres-title">
           <h2 id="genres-title">Top genres</h2>
 <?php if (!$genres): ?>
-          <p class="muted"><?= genres_configured() ? 'No genre data for this period yet. Genres are looked up from Last.fm during the hourly sync.' : 'Genres come from Last.fm. Add a free API key as lastfm_key in includes/config.php to turn them on.' ?></p>
+          <p class="muted"><?= genres_configured() ? 'No genre data for this period yet. Genres are looked up from Last.fm during the sync.' : 'Genres come from Last.fm. Add a free API key as lastfm_key in includes/config.php to turn them on.' ?></p>
 <?php else: $maxGenre = (int) $genres[0]['plays']; foreach ($genres as $g): ?>
           <div class="meter"><?= e($g['genre']) ?><i style="--v:<?= bar_pct((int) $g['plays'], $maxGenre) ?>"></i></div>
 <?php endforeach; endif; ?>

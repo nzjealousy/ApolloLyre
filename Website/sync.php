@@ -6,9 +6,9 @@ require __DIR__ . '/includes/playlist_sync.php';
 require __DIR__ . '/includes/images.php';
 $user = require_login();
 
-// Pages call this after they load, so the slow requests never delay a page view. At most once an hour per session.
+// Pages call this after they load, so the slow requests never delay a page view. At most once every 10 minutes per session.
 // While Spotify is rate limited the sync waits, and runs on the first page view after the limit ends.
-$due = isset($_GET['check']) && !spotify_offline() && spotify_account($user['id']) && ($_SESSION['sync_checked'] ?? 0) < time() - 3600;
+$due = isset($_GET['check']) && !spotify_offline() && spotify_account($user['id']) && ($_SESSION['sync_checked'] ?? 0) < time() - 600;
 if ($due) {
     $_SESSION['sync_checked'] = time();
 }
